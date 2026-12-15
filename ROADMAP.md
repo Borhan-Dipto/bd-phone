@@ -32,9 +32,11 @@ Rules for every step:
       alongside the guess so a consuming app can't mistake it for a confirmed fact
 
 ## Phase 3 — Launch
-- [ ] Full README with real, runnable usage examples for every exported function
-- [ ] CI green on a clean `npm ci` (lint, typecheck, test, build)
-- [ ] `package.json` ready for npm publish (name, version, exports, license, files)
+- [x] Full README with real, runnable usage examples for every exported function
+- [x] CI green on a clean `npm ci` (lint, typecheck, test, build) — verified locally
+      with a clean `npm ci` from scratch; `.github/workflows/ci.yml` runs the same
+      steps on every push/PR
+- [x] `package.json` ready for npm publish (name, version, exports, license, files)
 - [ ] Publish `bd-phone` to npm — **blocked: needs the owner's npm account/token**,
       not something this automation can do unilaterally
 - [ ] Genuinely imported and used by order-guard (or another of the three apps) —
