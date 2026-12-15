@@ -25,10 +25,10 @@ Rules for every step:
       output forms from any recognised input form
 
 ## Phase 2 — Operator detection (unverified)
-- [ ] Operator-prefix table (Grameenphone, Banglalink, Robi, Teletalk; Airtel noted as
+- [x] Operator-prefix table (Grameenphone, Banglalink, Robi, Teletalk; Airtel noted as
       merged into Robi) — marked **unverified** in code, README and here until checked
       against real-world numbers
-- [ ] `detectOperator()` using the table, returning an explicit "unverified" flag
+- [x] `detectOperator()` using the table, returning an explicit "unverified" flag
       alongside the guess so a consuming app can't mistake it for a confirmed fact
 
 ## Phase 3 — Launch

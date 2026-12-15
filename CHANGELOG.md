@@ -11,3 +11,8 @@
   invalid input gets a specific reason (`empty`, `not-enough-digits`,
   `too-many-digits`, `wrong-country-code`, `not-mobile-prefix`) instead of a generic
   failure. 22 unit tests. Lint, typecheck, test and build all passed.
+- `detectOperator()` guesses the mobile operator (Grameenphone, Banglalink, Robi,
+  Teletalk) from a number's prefix digit, built from commonly cited public prefix
+  ranges — explicitly marked **unverified** in the return value, the code and the
+  README, since it hasn't been checked against real-world numbers or an official
+  source. 4 new unit tests (26 total). Lint, typecheck, test and build all passed.

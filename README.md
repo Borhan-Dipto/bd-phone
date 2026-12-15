@@ -20,11 +20,14 @@ validation, deduplication, and spotting mistyped or fake-looking entries.
 - `isValidBdNumber(input)` — a plain `true`/`false` check.
 - `formatBdNumber(input, format?)` — normalises to one canonical form (`"local"` or
   `"international"`), or `null` if the input isn't a valid BD mobile number.
+- `detectOperator(input)` — guesses the mobile operator (Grameenphone, Banglalink,
+  Robi, Teletalk) from the number's prefix. **Unverified**: the prefix table is built
+  from commonly cited public ranges, not checked against real-world numbers or an
+  official source — every result comes back with an explicit `unverified: true` flag,
+  and you should treat it as a guess, not a fact, until it's been checked.
 
 Pure functions only — no network calls, no file access, no global state. Safe to run
-in a browser, a Node script, or a CSV-processing pipeline. See
-[ROADMAP.md](./ROADMAP.md) for `detectOperator()` (operator guessing), which is planned
-next and will be explicitly marked unverified.
+in a browser, a Node script, or a CSV-processing pipeline.
 
 ## Install
 
@@ -60,6 +63,11 @@ parseBdNumber("1712345678");
 
 parseBdNumber("01212345678");
 // { ok: false, error: "not-mobile-prefix" } — valid shape, but 012 isn't a mobile prefix
+
+import { detectOperator } from "bd-phone";
+
+detectOperator("01712345678");
+// { operator: "grameenphone", unverified: true } — a guess, not a confirmed fact
 ```
 
 `bd-phone` recognises the local form (`01712345678`), the international form with or
